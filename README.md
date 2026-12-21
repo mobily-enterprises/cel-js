@@ -2,7 +2,7 @@
 
 ## About this fork
 
-This is a fork of cel-js 8.0.0 that adds two options, `useRegExpEngine` and `useOrderGuard`, proposed upstream in a pull request (link to be added). It will be retired once cel-js releases them.
+This is a fork of cel-js 8.0.0 that adds two options, `useRegExpEngine` and `useOrderGuard`, proposed upstream in [marcbachmann/cel-js#124](https://github.com/marcbachmann/cel-js/pull/124). It will be retired once cel-js releases them.
 
 A high-performance, zero-dependency implementation of the [Common Expression Language (CEL)](https://github.com/google/cel-spec) in JavaScript.
 
