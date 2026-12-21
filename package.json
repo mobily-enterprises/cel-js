@@ -1,6 +1,6 @@
 {
   "name": "@mobily-enterprises/cel-js",
-  "version": "8.0.0-fork.1",
+  "version": "8.0.0-fork.2",
   "description": "A lightweight Common Expression Language (CEL) implementation in JavaScript with zero dependencies",
   "keywords": [
     "cel",
