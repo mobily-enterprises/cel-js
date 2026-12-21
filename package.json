@@ -1,6 +1,6 @@
 {
-  "name": "@marcbachmann/cel-js",
-  "version": "0.0.0-placeholder",
+  "name": "@mobily-enterprises/cel-js",
+  "version": "8.0.0-fork.1",
   "description": "A lightweight Common Expression Language (CEL) implementation in JavaScript with zero dependencies",
   "keywords": [
     "cel",
@@ -16,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/marcbachmann/cel-js.git"
+    "url": "git+https://github.com/mobily-enterprises/cel-js.git"
   },
   "license": "MIT",
   "author": "Marc Bachmann",
@@ -62,5 +62,8 @@
     "branches": [
       "main"
     ]
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

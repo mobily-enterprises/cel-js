@@ -1,5 +1,9 @@
 # @marcbachmann/cel-js [![npm version](https://img.shields.io/npm/v/@marcbachmann/cel-js.svg)](https://www.npmjs.com/package/@marcbachmann/cel-js) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+## About this fork
+
+This is a fork of cel-js 8.0.0 that adds two options, `useRegExpEngine` and `useOrderGuard`, proposed upstream in a pull request (link to be added). It will be retired once cel-js releases them.
+
 A high-performance, zero-dependency implementation of the [Common Expression Language (CEL)](https://github.com/google/cel-spec) in JavaScript.
 
 🚀 Use the [CEL JS Playground](https://playceljs.sksop.in/) to test expressions.

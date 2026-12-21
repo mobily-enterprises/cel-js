@@ -1,0 +1,64 @@
+name: Publish
+
+# Publishes the package to npm when a version tag (v*) is pushed, through npm trusted publishing: npm exchanges
+# this job's GitHub Actions OIDC token for a one-time publish credential, so no npm token exists in or is read by
+# this workflow. The package's trusted publisher on npmjs.com names this repository and this file (publish.yml).
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npx --yes eslint@9.1.1 .
+
+      - name: Test
+        run: npm test -s
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+
+      # The tag must name the version package.json declares.
+      - name: Check tag
+        run: test "${GITHUB_REF_NAME}" = "v$(node -p 'require("./package.json").version')"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # npm refuses a prerelease version (8.0.0-fork.N) without an explicit dist-tag.
+      - name: Publish
+        run: npm publish --access public --provenance --tag latest
