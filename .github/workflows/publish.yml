@@ -1,8 +1,9 @@
 name: Publish
 
-# Publishes the package to npm when a version tag (v*) is pushed, through npm trusted publishing: npm exchanges
-# this job's GitHub Actions OIDC token for a one-time publish credential, so no npm token exists in or is read by
-# this workflow. The package's trusted publisher on npmjs.com names this repository and this file (publish.yml).
+# Stages the package on npm when a version tag (v*) is pushed, through npm trusted publishing: npm exchanges this
+# job's GitHub Actions OIDC token for a one-time credential, so no npm token exists in or is read by this workflow.
+# The package's trusted publisher on npmjs.com names this repository and this file (publish.yml) and allows staging
+# only: a staged version is published once the package's owner approves it on npm with two-factor authentication.
 on:
   push:
     tags:
@@ -59,6 +60,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # `npm stage` arrived in npm 11.21; pin the npm that stages rather than rely on the one Node bundles.
+      - name: Setup npm
+        run: npm install --global npm@11.21.3
+
       # npm refuses a prerelease version (8.0.0-fork.N) without an explicit dist-tag.
-      - name: Publish
-        run: npm publish --access public --provenance --tag latest
+      - name: Stage for approval
+        run: npm stage publish . --access public --provenance --tag latest
